@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informações do Aluno</title>
+</head>
+<body>
+    <%- include("../partials/cabecalho.ejs") %>
+
+    <div class="container">
+        <% if (aluno != null) { %>
+            <div>
+                <b>Matricula:</b> <%= aluno.mat %>
+            </div>
+    
+            <div>
+                <b>Nome:</b> <%= aluno.nome %>
+            </div>
+    
+            <div>
+                <b>Curso:</b> <%= aluno.curso %>
+            </div>
+            
+        <% } else {%>
+            <h2>Não foi encontrado</h2>
+        <% } %>
+    
+        <a href="/alunos" class="btn btn-secondary">Voltar</a>
+    </div>
+
+    <%- include("../partials/rodape.ejs") %>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IFPE</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include("partials/cabecalho.ejs") %>
+
+    <div class="container">
+        <h2>Alunos</h2>
+        <a href="alunos">Relatório de Alunos</a><br>
+        <a href="alunos/cadastrar">Cadastrar Alunos</a>
+    </div>
+    <div class="container">
+        <h2>Usuários</h2>
+        <a href="usuarios">Relatório de Usuários</a><br>
+        <a href="usuarios/cadastrar">Cadastrar Usuários</a>
+    </div>
+
+    <%- include("partials/rodape.ejs") %>
+</body>
+</html>

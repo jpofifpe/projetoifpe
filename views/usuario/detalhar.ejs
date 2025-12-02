@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informações do Usuário</title>
+</head>
+<body>
+    <%- include("../partials/cabecalho.ejs") %>
+
+    <div class="container">
+        <% if (usuario != null) { %>
+            <div>
+                <b>Nome:</b> <%= usuario.nome %>
+            </div>
+    
+            <div>
+                <b>E-mail:</b> <%= usuario.email %>
+            </div>
+            
+        <% } else {%>
+            <h2>Não foi encontrado</h2>
+        <% } %>
+    
+        <a href="/usuarios" class="btn btn-secondary">Voltar</a>
+    </div>
+
+    <%- include("../partials/rodape.ejs") %>
+</body>
+</html>

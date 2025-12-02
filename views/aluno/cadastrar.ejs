@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aluno</title>
+</head>
+<body>
+    <%- include("../partials/cabecalho.ejs") %>
+
+    <div class="container">
+        <h1><%= aluno._id ? "Atualizar" : "Cadastrar" %> Aluno</h1>
+
+        <form action="<%= aluno._id ? "/alunos/atualizar" : "/alunos" %>" method="post">
+            <input type="hidden" name="_id" value="<%= aluno._id %>">
+            <div>
+                <label class="form-label" for="">Matricula: </label>
+                <input value="<%= aluno.mat %>" class="form-control" type="number" name="mat" required>
+            </div>
+            <div>
+                <label class="form-label" for="">Nome: </label>
+                <input value="<%= aluno.nome %>" class="form-control" type="text" name="nome" required>
+            </div>
+            <div>
+                <label class="form-label" for="">Curso: </label>
+                <input value="<%= aluno.curso %>" class="form-control" type="text" name="curso" required>
+            </div><br>
+            <div>
+                <button type="submit" class="btn btn-success">Salvar</button>
+                <a href="/" class="btn btn-secondary">Voltar</a>
+            </div>
+        </form>
+    </div>
+
+    <%- include("../partials/rodape.ejs") %>
+</body>
+</html>

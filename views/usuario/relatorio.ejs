@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Usuários</title>
+</head>
+<body>
+    <%- include("../partials/cabecalho.ejs") %>
+
+    <div class="container">
+        
+        <% if (status == "1") { %>
+            <div class="alert alert-success alert-dismissible">
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                Cadastrado com <b>sucesso.</b>
+            </div>
+         
+        <% } if (status == "2") { %>
+            <div class="alert alert-danger alert-dismissible">
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                Apagado com <b>sucesso.</b>
+            </div>
+
+        <% } if (status == "3") { %>
+            <div class="alert alert-success alert-dismissible">
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                Atualizado com <b>sucesso.</b>
+            </div>
+        <% } %>
+
+        <br><a href="/usuarios/cadastrar" class="btn btn-success">Cadastrar</a>
+        <h1>Relatório de Usuários</h1><br>
+        <table class="table table-striped">
+            <thead>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Detalhar</th>
+                <th>Atualizar</th>
+                <th>Apagar</th>
+            </thead>
+        
+        <% usuarios.forEach( usuario => { %>
+            <tr>
+                <td><%= usuario.nome %></td>
+                <td><%= usuario.email %></td>
+                <td><a href="/usuarios/<%=usuario.email %>" class="btn btn-info">Detalhar</a></td>
+                <td><a href="/usuarios/atualizar/<%=usuario.email %>" class="btn btn-warning">Atualizar</a></td>
+                <td><a href="/usuarios/remover/<%=usuario.email %>" onclick="return confirm('Deseja realmente apagar?')" class="btn btn-danger">Apagar</a></td>
+            </tr>
+
+        <% }) %>
+
+        </table>
+        
+        <a href="/" class="btn btn-secondary">Voltar</a>
+    </div>
+
+    <%- include("../partials/rodape.ejs") %>
+</body>
+</html>
